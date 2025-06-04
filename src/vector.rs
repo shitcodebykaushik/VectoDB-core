@@ -70,10 +70,69 @@ impl VectorRecord {
             if !value.is_finite() {
                 return Err(VectoDBError::InvalidVectorData {
                     reason: format!("Invalid Value at index {}: {}", i, value)
-                })  
+                })
             }
         }
-        
+
         Ok(())
+    }
+
+    pub fn update_data(&mut self, new_data: Vec<f32>) -> Result<()> {
+        if new_data.len() != self.data.len() {
+            return Err(VectoDBError::InvalidDimension {
+                expected: self.data.len(),
+                actual: new_data.len(),
+            });
+        }
+
+        self.data = new_data;
+        self.updated_at = current_timestamp();
+        self.validate()
+    }
+
+    pub fn update_metadata(&mut self, new_metadata: Metadata) {
+        self.metadata = Some(new_metadata);
+        self.updated_at = current_timestamp();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_vector_creation() {
+        let data = vec![1.0, 2.0, 3.0, 4.0, 5.0];
+        let vector = VectorRecord::new(1, data.clone());
+
+        assert_eq!(vector.id, 1);
+        assert_eq!(vector.data, data);
+        assert_eq!(vector.dimensions(), 5);
+        assert!(vector.metadata.is_none());
+    }
+    
+    #[test]
+    fn test_vector_validation() {
+        let mut vector = VectorRecord::new(1, vec![1.0, 2.0, 3.0]);
+        assert!(vector.validate().is_ok());
+
+        // Test invalid data
+        vector.data = vec![1.0, f32::NAN, 3.0];
+        assert!(vector.validate().is_err());
+
+        vector.data = vec![1.0, f32::INFINITY, 3.0];
+        assert!(vector.validate().is_err());
+    }
+
+    #[test]
+    fn test_vector_update() {
+        let mut vector = VectorRecord::new(1, vec![1.0, 2.0, 3.0]);
+
+        // Valid update
+        assert!(vector.update_data(vec![4.0, 5.0, 6.0]).is_ok());
+        assert_eq!(vector.data, vec![4.0, 5.0, 6.0]);
+
+        // Invalid dimension update
+        assert!(vector.update_data(vec![1.0, 2.0]).is_err());
     }
 }
