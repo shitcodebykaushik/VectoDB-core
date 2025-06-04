@@ -2,5 +2,10 @@
 name = "vectodb-core"
 version = "0.1.0"
 edition = "2024"
+description = "Core vector database functionality"
+
 
 [dependencies]
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+rand = "0.8"
