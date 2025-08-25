@@ -58,10 +58,7 @@ fn cosine_distance(a: &[f32], b: &[f32]) -> f32 {
 /// Calculate dot product between two vectors
 /// Higher values mean more similar vectors (for normalized vectors)
 fn dot_product(a: &[f32], b: &[f32]) -> f32 {
-    a.iter()
-        .zip(b.iter())
-        .map(|(x, y)| x * y)
-        .sum()
+    a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()
 }
 
 /// Calculate Euclidean distance (L2 norm)
@@ -77,18 +74,12 @@ fn euclidean_distance(a: &[f32], b: &[f32]) -> f32 {
 /// Calculate Manhattan distance (L1 norm)
 /// Lower values mean more similar vectors
 fn manhattan_distance(a: &[f32], b: &[f32]) -> f32 {
-    a.iter()
-        .zip(b.iter())
-        .map(|(x, y)| (x - y).abs())
-        .sum()
+    a.iter().zip(b.iter()).map(|(x, y)| (x - y).abs()).sum()
 }
 
 /// Calculate the L2 norm (magnitude) of a vector
 fn vector_norm(vector: &[f32]) -> f32 {
-    vector.iter()
-        .map(|x| x * x)
-        .sum::<f32>()
-        .sqrt()
+    vector.iter().map(|x| x * x).sum::<f32>().sqrt()
 }
 
 #[cfg(test)]

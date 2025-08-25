@@ -7,15 +7,15 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use thiserror::Error;
 
-pub mod vector;
 pub mod distance;
-pub mod storage;
 pub mod search;
+pub mod storage;
+pub mod vector;
 
-pub use vector::*;
 pub use distance::*;
-pub use storage::*;
 pub use search::*;
+pub use storage::*;
+pub use vector::*;
 
 pub type VectorId = u64;
 pub type Timestamp = u64;
@@ -39,3 +39,11 @@ pub enum VectoDBError {
 }
 
 pub type Result<T> = std::result::Result<T, VectoDBError>;
+// ...existing code...
+
+// ...existing code...
+
+#[cfg(test)]
+mod tests {
+    mod test_01;
+}

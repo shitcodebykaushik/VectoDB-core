@@ -1,6 +1,6 @@
 //! Vector data structures and operations
 
-use crate::{Result, VectoDBError, VectorId, Timestamp};
+use crate::{Result, Timestamp, VectoDBError, VectorId};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -11,7 +11,7 @@ pub enum MetadataValue {
     Integer(i64),
     Float(f64),
     Boolean(bool),
-    Array(Vec<MetadataValue>)
+    Array(Vec<MetadataValue>),
 }
 
 pub type Metadata = HashMap<String, MetadataValue>;
@@ -62,15 +62,15 @@ impl VectorRecord {
     pub fn validate(&self) -> Result<()> {
         if self.data.is_empty() {
             return Err(VectoDBError::InvalidVectorData {
-                reason: "Vector cannot be empty".to_string()
-            })
+                reason: "Vector cannot be empty".to_string(),
+            });
         }
 
         for (i, &value) in self.data.iter().enumerate() {
             if !value.is_finite() {
                 return Err(VectoDBError::InvalidVectorData {
-                    reason: format!("Invalid Value at index {}: {}", i, value)
-                })
+                    reason: format!("Invalid Value at index {}: {}", i, value),
+                });
             }
         }
 
@@ -110,7 +110,7 @@ mod tests {
         assert_eq!(vector.dimensions(), 5);
         assert!(vector.metadata.is_none());
     }
-    
+
     #[test]
     fn test_vector_validation() {
         let mut vector = VectorRecord::new(1, vec![1.0, 2.0, 3.0]);
