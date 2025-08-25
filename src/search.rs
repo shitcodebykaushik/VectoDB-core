@@ -1,6 +1,4 @@
 
-//! Search implementations for vector similarity queries
-
 use crate::{
     distance::DistanceMetric,
     vector::VectorRecord,
@@ -8,16 +6,13 @@ use crate::{
 };
 use std::cmp::Ordering;
 
-/// Search options for configuring vector queries
 #[derive(Debug, Clone)]
 pub struct SearchOptions {
-    /// Maximum number of results to return
     pub limit: usize,
-    /// Distance metric to use for similarity
+  
     pub metric: DistanceMetric,
-    /// Optional minimum similarity threshold
+ 
     pub min_score: Option<f32>,
-    /// Whether to sort results by distance (ascending)
     pub sort: bool,
 }
 
@@ -88,7 +83,6 @@ pub fn knn_search(
         })
         .collect();
 
-    // Sort results by distance if requested
     if options.sort {
         results.sort_by(|a, b| a.partial_cmp(b).unwrap_or(Ordering::Equal));
     }
